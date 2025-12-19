@@ -15,14 +15,14 @@
     }
     
     body { background-color: var(--apple-gray); color: var(--apple-dark); font-family: -apple-system, sans-serif; display: none; } 
-    .container { max-width: 1000px; padding: 15px; }
+    .container { max-width: 1100px; padding: 15px; }
     
-    /* PADRONIZAÇÃO TOTAL DOS BOTÕES (A PERFUMARIA) */
+    /* PADRONIZAÇÃO DOS BOTÕES */
     .btn-custom { 
         height: 45px; 
         border-radius: 12px; 
         font-weight: 600; 
-        padding: 0 20px; 
+        padding: 0 18px; 
         display: inline-flex; 
         align-items: center; 
         justify-content: center; 
@@ -30,28 +30,27 @@
         transition: all 0.2s ease; 
         border: none;
         box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        white-space: nowrap;
     }
     
     .btn-custom:hover { transform: translateY(-2px); opacity: 0.9; color: white; }
     .btn-custom:active { transform: translateY(0); }
 
-    /* CORES DO PADRÃO */
     .btn-refresh { background-color: white; color: var(--apple-dark); border: 1px solid #d2d2d7; }
     .btn-refresh:hover { background-color: #f5f5f7; color: var(--apple-dark); }
     
-    .btn-add { background-color: var(--apple-blue); color: white; }
+    .btn-login { background-color: #6366f1; color: white; } /* Roxo suave para diferenciar */
+    .btn-inventory { background-color: var(--apple-blue); color: white; }
     .btn-settings { background-color: var(--apple-dark); color: white; }
     .btn-logout { background-color: var(--apple-red); color: white; }
 
     .table-container { background: white; border-radius: 16px; padding: 25px; margin-top: 20px; }
     
-    /* BOTÕES DE AÇÃO NA TABELA */
+    /* TABELA */
     .btn-action { transition: transform 0.2s ease; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; width: 32px; height: 32px; border: 1px solid; background: none; }
     .btn-action:hover { transform: scale(1.2); }
     .btn-edit { color: var(--apple-blue); border-color: var(--apple-blue); }
     .btn-delete { color: var(--apple-red); border-color: var(--apple-red); }
-    .btn-edit:hover { background: var(--apple-blue); color: white; }
-    .btn-delete:hover { background: var(--apple-red); color: white; }
 
     .toast-container { position: fixed; top: 20px; right: 20px; z-index: 1100; }
   </style>
@@ -79,16 +78,20 @@
                 <i class="bi bi-arrow-clockwise"></i>
             </button>
             
-            <button class="btn btn-custom btn-add" onclick="abrirModalInserir()">
-                <i class="bi bi-plus-lg"></i> Novo Item
+            <button class="btn btn-custom btn-login" data-bs-toggle="modal" data-bs-target="#modalNovaConta">
+                <i class="bi bi-person-plus-fill"></i> Adicionar Login
+            </button>
+            
+            <button class="btn btn-custom btn-inventory" onclick="abrirModalInventario()">
+                <i class="bi bi-box-seam-fill"></i> Inventário
             </button>
             
             <button class="btn btn-custom btn-settings" data-bs-toggle="modal" data-bs-target="#modalPerfil">
-                <i class="bi bi-gear-fill"></i> Configurações
+                <i class="bi bi-gear-fill"></i>
             </button>
             
             <button class="btn btn-custom btn-logout" onclick="sair()">
-                <i class="bi bi-box-arrow-right"></i> Sair
+                <i class="bi bi-box-arrow-right"></i>
             </button>
         </div>
     </div>
@@ -116,33 +119,30 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content p-3 border-0 shadow" style="border-radius: 20px;">
       <div class="modal-header border-0">
-        <h5 class="modal-title fw-bold" id="modalTitulo">Novo Registro</h5>
+        <h5 class="modal-title fw-bold" id="modalTitulo">Gestão de Inventário</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
         <form id="formGeral">
             <input type="hidden" id="editId">
             <div class="mb-3">
-                <label class="form-label">Conta (Login)</label>
-                <div class="input-group">
-                    <select id="selectConta" class="form-select" required></select>
-                    <button class="btn btn-dark" type="button" data-bs-toggle="modal" data-bs-target="#modalNovaConta">+</button>
-                </div>
+                <label class="form-label fw-bold">Selecionar Conta</label>
+                <select id="selectConta" class="form-select" required style="border-radius: 10px;"></select>
             </div>
             <div class="mb-3">
-                <label class="form-label small fw-bold text-muted">Nick do Personagem</label>
-                <input type="text" id="inputNick" class="form-control" readonly style="background-color: #f8f9fa;">
+                <label class="form-label small fw-bold text-muted">Nick Detectado</label>
+                <input type="text" id="inputNick" class="form-control" readonly style="background-color: #f8f9fa; border-radius: 10px;">
             </div>
             <hr>
             <div class="mb-3">
-                <label class="form-label">Nome do Item</label>
-                <input type="text" id="inputItem" class="form-control" required>
+                <label class="form-label fw-bold">Nome do Item</label>
+                <input type="text" id="inputItem" class="form-control" required style="border-radius: 10px;" placeholder="Ex: Poeira de Ori">
             </div>
             <div class="mb-3">
-                <label class="form-label">Quantidade</label>
-                <input type="number" id="inputQtd" class="form-control" required min="1">
+                <label class="form-label fw-bold">Quantidade</label>
+                <input type="number" id="inputQtd" class="form-control" required min="1" style="border-radius: 10px;">
             </div>
-            <button type="submit" class="btn btn-custom btn-add w-100 mt-3">Salvar no Baú</button>
+            <button type="submit" class="btn btn-custom btn-inventory w-100 mt-3">Confirmar no Inventário</button>
         </form>
       </div>
     </div>
@@ -153,13 +153,15 @@
     <div class="modal-dialog modal-dialog-centered modal-sm">
       <div class="modal-content border-0 shadow" style="border-radius: 20px;">
         <div class="modal-header border-0">
-          <h6 class="modal-title fw-bold">Novo Login/Nick</h6>
-          <button type="button" class="btn-close" data-bs-toggle="modal" data-bs-target="#modalItem"></button>
+          <h6 class="modal-title fw-bold">Novo Registro de Conta</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body pb-4">
-            <input type="text" id="addConta" class="form-control mb-2" placeholder="Login">
-            <input type="text" id="addNick" class="form-control mb-3" placeholder="Nick">
-            <button type="button" class="btn btn-primary w-100" id="confirmarNovaConta">Adicionar</button>
+            <label class="form-label small fw-bold">Nome da Conta (Login)</label>
+            <input type="text" id="addConta" class="form-control mb-2" placeholder="Digite o login..." style="border-radius: 10px;">
+            <label class="form-label small fw-bold">Nick do Personagem</label>
+            <input type="text" id="addNick" class="form-control mb-3" placeholder="Digite o nick..." style="border-radius: 10px;">
+            <button type="button" class="btn btn-custom btn-login w-100" id="confirmarNovaConta">Salvar Conta</button>
         </div>
       </div>
     </div>
@@ -169,7 +171,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content p-3 border-0 shadow" style="border-radius: 20px;">
       <div class="modal-header border-0">
-        <h5 class="modal-title fw-bold">Configurações da Conta</h5>
+        <h5 class="modal-title fw-bold">Configurações</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
@@ -245,7 +247,7 @@
     function atualizarSelectContas() {
         const select = document.getElementById('selectConta');
         const contasUnicas = [...new Set(dadosCache.map(d => d.conta))].sort();
-        select.innerHTML = '<option value="">-- Selecione --</option>';
+        select.innerHTML = '<option value="">-- Selecione a Conta --</option>';
         contasUnicas.forEach(c => {
             const opt = document.createElement('option');
             opt.value = c; opt.textContent = c;
@@ -258,10 +260,10 @@
         document.getElementById('inputNick').value = busca ? busca.nick : "";
     });
 
-    function abrirModalInserir() {
+    function abrirModalInventario() {
         document.getElementById('editId').value = "";
         document.getElementById('formGeral').reset();
-        document.getElementById('modalTitulo').innerText = "Novo Registro";
+        document.getElementById('modalTitulo').innerText = "Novo Item no Inventário";
         new bootstrap.Modal(document.getElementById('modalItem')).show();
     }
 
@@ -273,7 +275,7 @@
             document.getElementById('inputNick').value = item.nick;
             document.getElementById('inputItem').value = item.item;
             document.getElementById('inputQtd').value = item.quantidade;
-            document.getElementById('modalTitulo').innerText = "Editar Registro";
+            document.getElementById('modalTitulo').innerText = "Editar Item";
             new bootstrap.Modal(document.getElementById('modalItem')).show();
         }
     }
@@ -294,7 +296,7 @@
 
         if(!res.error) {
             bootstrap.Modal.getInstance(document.getElementById('modalItem')).hide();
-            mostrarAviso("Sucesso!");
+            mostrarAviso("Inventário Atualizado!");
             carregarDashboard();
         }
     });
@@ -303,11 +305,15 @@
         const c = document.getElementById('addConta').value;
         const n = document.getElementById('addNick').value;
         if(c && n) {
+            // Apenas adiciona ao cache para permitir o cadastro imediato do item
             dadosCache.push({conta: c, nick: n});
             atualizarSelectContas();
             document.getElementById('selectConta').value = c;
             document.getElementById('inputNick').value = n;
             bootstrap.Modal.getInstance(document.getElementById('modalNovaConta')).hide();
+            mostrarAviso("Conta vinculada! Agora adicione o item.");
+            // Abre o modal de inventário automaticamente após criar a conta
+            abrirModalInventario();
         }
     });
 
